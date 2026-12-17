@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Urban Odour Web GIS</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Our CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Vertical Navigation -->
+    <div class="sidebar">
+
+        <h2>Odour GIS</h2>
+
+        <button onclick="showPage('home')">🏠 Home</button>
+
+        <button onclick="showPage('report')">📝 Report</button>
+
+        <button onclick="showPage('map')">🗺️ Map</button>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- HOME -->
+        <section id="home" class="page">
+
+            <h1>Urban Odour Web GIS</h1>
+
+            <h3>
+                Interactive Participatory Web GIS for Reporting
+                and Mapping Urban Odour Discomfort
+            </h3>
+
+            <p>
+                This Web GIS allows people to report unpleasant
+                odour experiences and explore existing odour-related
+                complaints in the Western Province.
+            </p>
+
+            <h2>How It Works</h2>
+
+            <div class="steps">
+
+                <div>
+                    <h3>1. Report</h3>
+                    <p>Share an odour experience with its location.</p>
+                </div>
+
+                <div>
+                    <h3>2. Map</h3>
+                    <p>Explore reported odour locations on the map.</p>
+                </div>
+
+                <div>
+                    <h3>3. Understand</h3>
+                    <p>Identify patterns and areas with repeated complaints.</p>
+                </div>
+
+            </div>
+
+            <button onclick="showPage('report')">
+                Report an Odour
+            </button>
+
+        </section>
+
+        <!-- REPORT -->
+<section id="report" class="page">
+
+    <h1>Report an Odour</h1>
+
+    <p>
+        Share your experience of unpleasant odour in Western Province.
+    </p>
+
+    <div class="report-form">
+
+        <h2>Optional Information</h2>
+
+        <label for="ageGroup">Age Group</label>
+        <select id="ageGroup">
+            <option value="">Prefer not to say</option>
+            <option value="Under 18">Under 18</option>
+            <option value="18–25">18–25</option>
+            <option value="26–40">26–40</option>
+            <option value="41–60">41–60</option>
+            <option value="Above 60">Above 60</option>
+        </select>
+
+        <label for="gender">Gender</label>
+        <select id="gender">
+            <option value="">Prefer not to say</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <h2>Odour Information</h2>
+
+        <label for="odourCategory">Odour Category *</label>
+        <select id="odourCategory" required>
+            <option value="">Select a category</option>
+            <option value="Wastewater">Wastewater</option>
+            <option value="Solid Waste">Solid Waste</option>
+            <option value="Sanitation">Sanitation</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>How strong is the odour? *</label>
+
+        <div class="rating-options">
+            <label>
+                <input type="radio" name="odourRating" value="1">
+                1 – Very weak
+            </label>
+
+            <label>
+                <input type="radio" name="odourRating" value="2">
+                2 – Weak
+            </label>
+
+            <label>
+                <input type="radio" name="odourRating" value="3">
+                3 – Moderate
+            </label>
+
+            <label>
+                <input type="radio" name="odourRating" value="4">
+                4 – Strong
+            </label>
+
+            <label>
+                <input type="radio" name="odourRating" value="5">
+                5 – Very strong
+            </label>
+        </div>
+
+        <label for="frequency">
+            How often do you experience the odour? *
+        </label>
+
+        <select id="frequency" required>
+            <option value="">Select frequency</option>
+            <option value="Once">Once</option>
+            <option value="Occasionally">Occasionally</option>
+            <option value="Frequently">Frequently</option>
+            <option value="Daily / Almost daily">Daily / Almost daily</option>
+        </select>
+
+        <label for="effect">
+            How does this odour affect you?
+        </label>
+
+        <textarea
+            id="effect"
+            rows="4"
+            placeholder="Describe briefly how the odour affects you...">
+        </textarea>
+
+        <h2>Location</h2>
+
+        <p class="location-note">
+            Location selection will be added here.
+        </p>
+
+       <button type="button" id="getLocation">
+    📍 Use My Current Location
+</button>
+
+<div id="report-map"></div>
+
+<p>
+    Selected Latitude:
+    <span id="selectedLat">Not selected</span>
+</p>
+
+<p>
+    Selected Longitude:
+    <span id="selectedLng">Not selected</span>
+</p>
+
+        <h2>Date and Time</h2>
+
+        <label for="incidentDate">Date of incident</label>
+        <input type="date" id="incidentDate">
+
+        <label for="incidentTime">Approximate time</label>
+        <input type="time" id="incidentTime">
+
+        <label for="comment">
+            Additional Comment
+        </label>
+
+        <textarea
+            id="comment"
+            rows="4"
+            placeholder="Add any additional information...">
+        </textarea>
+
+               <button type="button" id="submitReport">
+            Submit Report
+        </button>
+
+    </div>
+
+</section>
+
+<!-- MAP -->
+<section id="map-page" class="page">
+
+    <h1>Odour Map</h1>
+
+    <div id="map">
+
+        <div class="map-filter">
+
+            <label for="categoryFilter">
+                <b>Odour Category</b>
+            </label>
+
+            <select id="categoryFilter">
+                <option value="All">All</option>
+                <option value="Wastewater">Wastewater</option>
+                <option value="Solid Waste">Solid Waste</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <br><br>
+
+            <label for="reportTypeFilter">
+                <b>Report Type</b>
+            </label>
+
+            <select id="reportTypeFilter">
+                <option value="All">All</option>
+                <option value="Existing">Existing Complaints</option>
+                <option value="Community">Community Reports</option>
+            </select>
+
+        </div>
+
+    </div>
+
+<!-- ===============================
+     DASHBOARD
+================================ -->
+
+<div class="dashboard">
+
+    <!-- TOTAL REPORTS -->
+    <div class="dashboard-box total-box">
+
+        <h3>Total<br>Reports</h3>
+
+        <div id="totalReports">0</div>
+
+    </div>
+
+    <!-- APPROVED REPORTS -->
+    <div class="dashboard-box approved-box">
+
+        <h3>Approved<br>Reports</h3>
+
+        <div id="approvedReports">0</div>
+
+    </div>
+
+    <!-- PIE CHART -->
+    <div class="dashboard-box pie-box">
+
+        <h3>Reports by Odour Category</h3>
+
+        <div class="pie-container">
+            <canvas id="categoryPieChart"></canvas>
+        </div>
+
+</div>
+</div>
+</section>
+
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Our JavaScript -->
+    <script src="script.js"></script>
+<select id="reportTypeFilter">
+    <option value="All">All</option>
+    <option value="Existing">Existing Complaints</option>
+    <option value="Community">Community Reports</option>
+</select>
+
+</body>
+</html>
+
